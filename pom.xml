@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		 xmlns="http://maven.apache.org/POM/4.0.0"
+		 xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<groupId>com.tuoke</groupId>
+	<artifactId>tuoke</artifactId>
+	<version>2.0.0</version>
+
+	<name>tk-gateway</name>
+	<description>拓客网关系统</description>
+
+	<properties>
+		<tuoke.version>2.0.0</tuoke.version>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+		<java.version>17</java.version>
+		<spring-boot.version>2.7.3</spring-boot.version>
+		<spring-cloud.version>2021.0.4</spring-cloud.version>
+		<spring-cloud-alibaba.version>2021.0.4.0</spring-cloud-alibaba.version>
+		<spring-boot-admin.version>2.7.5</spring-boot-admin.version>
+		<alibaba.nacos.version>2.0.4</alibaba.nacos.version>
+		<swagger.fox.version>3.0.0</swagger.fox.version>
+		<swagger.core.version>1.6.2</swagger.core.version>
+		<kaptcha.version>2.3.2</kaptcha.version>
+		<lombok.version>1.18.24</lombok.version>
+		<hutool-all.version>5.8.9</hutool-all.version>
+		<jjwt.version>0.9.1</jjwt.version>
+		<commons.io.version>2.11.0</commons.io.version>
+		<fastjson.version>2.0.19</fastjson.version>
+		<!-- docker 配置 -->
+		<docker.registry.url>localhost</docker.registry.url>
+		<docker.registry.host>http://${docker.registry.url}:2375</docker.registry.host>
+		<docker.namespace>tuoke</docker.namespace>
+		<docker.plugin.version>1.2.2</docker.plugin.version>
+		<tea-openapi.version>0.2.2</tea-openapi.version>
+		<dysmsapi20170525.version>2.0.9</dysmsapi20170525.version>
+	</properties>
+
+	<profiles>
+		<profile>
+			<id>prod</id>
+			<properties>
+				<profiles.active>prod</profiles.active>
+				<!--  <nacos.server>172.22.9.211:8848,172.22.9.212:8848,172.22.9.213:8848</nacos.server> -->
+				<nacos.server>172.22.9.213:8838</nacos.server>
+				<nacos.discovery.group>DEFAULT_GROUP</nacos.discovery.group>
+				<nacos.config.group>DEFAULT_GROUP</nacos.config.group>
+			</properties>
+			<activation>
+				<!-- 默认环境 -->
+				<activeByDefault>true</activeByDefault>
+			</activation>
+		</profile>
+	</profiles>
+
+	<!-- 依赖声明 -->
+	<dependencyManagement>
+		<dependencies>
+			<!-- SpringCloud 微服务 -->
+			<dependency>
+				<groupId>org.springframework.cloud</groupId>
+				<artifactId>spring-cloud-dependencies</artifactId>
+				<version>${spring-cloud.version}</version>
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>
+
+			<!-- SpringCloud Alibaba 微服务 -->
+			<dependency>
+				<groupId>com.alibaba.cloud</groupId>
+				<artifactId>spring-cloud-alibaba-dependencies</artifactId>
+				<version>${spring-cloud-alibaba.version}</version>
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>
+
+			<!-- Alibaba Nacos 配置 -->
+			<dependency>
+				<groupId>com.alibaba.nacos</groupId>
+				<artifactId>nacos-client</artifactId>
+				<version>${alibaba.nacos.version}</version>
+			</dependency>
+
+			<!-- SpringBoot 依赖配置 -->
+			<dependency>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-dependencies</artifactId>
+				<version>${spring-boot.version}</version>
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>
+			<!-- Swagger 依赖配置 -->
+			<dependency>
+				<groupId>io.swagger</groupId>
+				<artifactId>swagger-models</artifactId>
+				<version>${swagger.core.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>io.swagger</groupId>
+				<artifactId>swagger-annotations</artifactId>
+				<version>${swagger.core.version}</version>
+			</dependency>
+
+			<!-- 验证码 -->
+			<dependency>
+				<groupId>com.github.penggle</groupId>
+				<artifactId>kaptcha</artifactId>
+				<version>${kaptcha.version}</version>
+			</dependency>
+			<!-- huTool 工具类库-->
+			<dependency>
+				<groupId>cn.hutool</groupId>
+				<artifactId>hutool-all</artifactId>
+				<version>${hutool-all.version}</version>
+			</dependency>
+			<!-- JWT -->
+			<dependency>
+				<groupId>io.jsonwebtoken</groupId>
+				<artifactId>jjwt</artifactId>
+				<version>${jjwt.version}</version>
+			</dependency>
+			<!-- io常用工具类 -->
+			<dependency>
+				<groupId>commons-io</groupId>
+				<artifactId>commons-io</artifactId>
+				<version>${commons.io.version}</version>
+			</dependency>
+		</dependencies>
+	</dependencyManagement>
+
+	<modules>
+		<module>tuoke-gateway</module>
+		<module>tuoke-common</module>
+	</modules>
+	<packaging>pom</packaging>
+
+	<dependencies>
+
+		<!-- bootstrap 启动器 -->
+		<dependency>
+			<groupId>org.springframework.cloud</groupId>
+			<artifactId>spring-cloud-starter-bootstrap</artifactId>
+		</dependency>
+
+		<!-- lombok -->
+		<dependency>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok</artifactId>
+			<version>${lombok.version}</version>
+		</dependency>
+
+		<!-- spring-retry 重处理依赖 -->
+		<dependency>
+			<groupId>org.springframework.retry</groupId>
+			<artifactId>spring-retry</artifactId>
+		</dependency>
+	</dependencies>
+
+	<build>
+		<resources>
+			<resource>
+				<directory>src/main/resources</directory>
+				<!-- 关闭过滤 -->
+				<filtering>false</filtering>
+			</resource>
+			<resource>
+				<directory>src/main/resources</directory>
+				<!-- 引入所有 匹配文件进行过滤 -->
+				<includes>
+					<include>application*</include>
+					<include>bootstrap*</include>
+				</includes>
+				<!-- 启用过滤 即该资源中的变量将会被过滤器中的值替换 -->
+				<filtering>true</filtering>
+			</resource>
+		</resources>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<configuration>
+					<source>${java.version}</source>
+					<target>${java.version}</target>
+					<encoding>${project.build.sourceEncoding}</encoding>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+
+</project>
+

@@ -1,0 +1,6 @@
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+  com.tuoke.common.redis.configure.RedisConfig,\
+  com.tuoke.common.redis.service.RedisService
+  
+
+
